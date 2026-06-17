@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ClipboardList, Plus, Search, Filter, Building2, Calendar, ChevronRight } from 'lucide-react';
+import { ClipboardList, Plus, Search, Filter, Building2, Calendar, ChevronRight, FileText, Paperclip } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { StatusBadge } from '../components/common/Badges';
 import { format } from 'date-fns';
@@ -41,15 +41,15 @@ export default function ApplicationList() {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-serif font-bold text-gray-900">申请跟踪</h1>
-          <p className="text-gray-500 mt-1">共 {applications.length} 条申请记录</p>
+          <div>
+            <h1 className="text-2xl font-serif font-bold text-gray-900">申请跟踪</h1>
+            <p className="text-gray-500 mt-1">共 {applications.length} 条申请记录</p>
+          </div>
+          <Link to="/applications/new" className="btn-primary flex items-center gap-2">
+            <Plus size={18} />
+            新增申请
+          </Link>
         </div>
-        <button className="btn-primary flex items-center gap-2">
-          <Plus size={18} />
-          新增申请
-        </button>
-      </div>
 
       <div className="card">
         <div className="flex flex-col md:flex-row gap-4 mb-6">
@@ -136,12 +136,25 @@ export default function ApplicationList() {
                   {app.notes.length > 0 && (
                     <div className="bg-gray-50 rounded-lg p-4">
                       <h4 className="text-sm font-medium text-gray-700 mb-3">最新进度</h4>
-                      <div className="space-y-2">
+                      <div className="space-y-3">
                         {app.notes.slice(0, 3).map((note) => (
                           <div key={note.id} className="flex items-start gap-3">
                             <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0" />
-                            <div>
-                              <span className="text-xs text-gray-500">{note.date}</span>
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-1">
+                                <span className="text-xs text-gray-500">{note.date}</span>
+                                {note.fileUrl && (
+                                  <a
+                                    href={note.fileUrl.startsWith('http') ? note.fileUrl : '#'}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-xs text-primary-600 hover:text-primary-700 bg-primary-50 px-2 py-0.5 rounded"
+                                  >
+                                    <Paperclip size={12} />
+                                    {note.fileUrl.split('/').pop() || '查看附件'}
+                                  </a>
+                                )}
+                              </div>
                               <p className="text-sm text-gray-700">{note.content}</p>
                             </div>
                           </div>

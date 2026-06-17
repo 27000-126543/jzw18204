@@ -7,7 +7,7 @@ import { api } from '../services/api';
 import { format } from 'date-fns';
 
 export default function LicenseList() {
-  const { licenses, loadLicenses } = useAppStore();
+  const { licenses, loadLicenses, loadReminders, loadDashboardStats } = useAppStore();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
@@ -24,7 +24,7 @@ export default function LicenseList() {
   const handleDelete = async (id: string) => {
     try {
       await api.licenses.delete(id);
-      await loadLicenses();
+      await Promise.all([loadLicenses(), loadReminders(), loadDashboardStats()]);
       setDeleteConfirm(null);
     } catch (error) {
       alert('删除失败，请重试');

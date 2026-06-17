@@ -15,7 +15,7 @@ const infringementStatusColors: Record<string, string> = {
 };
 
 export default function InfringementList() {
-  const { infringements, loadInfringements, trademarks, patents } = useAppStore();
+  const { infringements, loadInfringements, loadDashboardStats, trademarks, patents } = useAppStore();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
@@ -43,7 +43,7 @@ export default function InfringementList() {
   const handleDelete = async (id: string) => {
     try {
       await api.infringements.delete(id);
-      await loadInfringements();
+      await Promise.all([loadInfringements(), loadDashboardStats()]);
       setDeleteConfirm(null);
     } catch (error) {
       alert('删除失败，请重试');

@@ -34,7 +34,7 @@ const regions = [
 export default function TrademarkForm() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { loadTrademarks } = useAppStore();
+  const { loadTrademarks, loadReminders, loadDashboardStats } = useAppStore();
   const isEdit = !!id;
 
   const [formData, setFormData] = useState<TrademarkInput>({
@@ -105,12 +105,27 @@ export default function TrademarkForm() {
       } else {
         await api.trademarks.create(formData);
       }
-      await loadTrademarks();
+      await Promise.all([loadTrademarks(), loadReminders(), loadDashboardStats()]);
       navigate('/trademarks');
     } catch (error) {
       alert(error instanceof Error ? error.message : '保存失败，请重试');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGrantDateChange = (newDate: string) => {
+    if (newDate) {
+      setFormData((prev) => ({
+        ...prev,
+        grantDate: newDate,
+        expiryDate: format(addYears(new Date(newDate), 10), 'yyyy-MM-dd'),
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        grantDate: '',
+      }));
     }
   };
 
@@ -245,9 +260,14 @@ export default function TrademarkForm() {
               <input
                 type="date"
                 value={formData.grantDate}
-                onChange={(e) => setFormData({ ...formData, grantDate: e.target.value })}
+                onChange={(e) => handleGrantDateChange(e.target.value)}
                 className="input-field"
               />
+              {formData.grantDate && (
+                <p className="text-xs text-gray-500 mt-1">
+                  有效期自动计算至 {format(addYears(new Date(formData.grantDate), 10), 'yyyy年MM月dd日')}
+                </p>
+              )}
             </div>
             <div>
               <label className="label">有效期至 *</label>

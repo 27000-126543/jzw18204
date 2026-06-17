@@ -8,7 +8,7 @@ import type { LicenseInput } from '../../shared/types';
 
 export default function LicenseForm() {
   const navigate = useNavigate();
-  const { trademarks, loadLicenses } = useAppStore();
+  const { trademarks, loadLicenses, loadReminders, loadDashboardStats } = useAppStore();
   const [formData, setFormData] = useState<LicenseInput>({
     trademarkId: '',
     partnerName: '',
@@ -43,7 +43,7 @@ export default function LicenseForm() {
     setLoading(true);
     try {
       await api.licenses.create(formData);
-      await loadLicenses();
+      await Promise.all([loadLicenses(), loadReminders(), loadDashboardStats()]);
       navigate('/licenses');
     } catch (error) {
       alert(error instanceof Error ? error.message : '保存失败，请重试');

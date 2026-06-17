@@ -32,7 +32,7 @@ const patentTypes = [
 export default function PatentForm() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { loadPatents } = useAppStore();
+  const { loadPatents, loadReminders, loadDashboardStats } = useAppStore();
   const isEdit = !!id;
 
   const [formData, setFormData] = useState<PatentInput>({
@@ -106,7 +106,7 @@ export default function PatentForm() {
       } else {
         await api.patents.create(formData);
       }
-      await loadPatents();
+      await Promise.all([loadPatents(), loadReminders(), loadDashboardStats()]);
       navigate('/patents');
     } catch (error) {
       alert(error instanceof Error ? error.message : '保存失败，请重试');
@@ -120,8 +120,25 @@ export default function PatentForm() {
     setFormData((prev) => ({
       ...prev,
       patentType: type as any,
-      expiryDate: format(addYears(new Date(prev.applicationDate), years), 'yyyy-MM-dd'),
+      expiryDate: prev.applicationDate ? format(addYears(new Date(prev.applicationDate), years), 'yyyy-MM-dd') : '',
     }));
+  };
+
+  const handleApplicationDateChange = (newDate: string) => {
+    const years = formData.patentType === 'invention' ? 20 : formData.patentType === 'utility' ? 10 : 15;
+    if (newDate) {
+      setFormData((prev) => ({
+        ...prev,
+        applicationDate: newDate,
+        expiryDate: format(addYears(new Date(newDate), years), 'yyyy-MM-dd'),
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        applicationDate: '',
+        expiryDate: '',
+      }));
+    }
   };
 
   return (
@@ -264,19 +281,16 @@ export default function PatentForm() {
               <input
                 type="date"
                 value={formData.applicationDate}
-                onChange={(e) => {
-                  const newDate = e.target.value;
-                  const years = formData.patentType === 'invention' ? 20 : formData.patentType === 'utility' ? 10 : 15;
-                  setFormData({
-                    ...formData,
-                    applicationDate: newDate,
-                    expiryDate: format(addYears(new Date(newDate), years), 'yyyy-MM-dd'),
-                  });
-                }}
+                onChange={(e) => handleApplicationDateChange(e.target.value)}
                 className={`input-field ${errors.applicationDate ? 'border-red-500' : ''}`}
               />
               {errors.applicationDate && (
                 <p className="text-red-500 text-sm mt-1">{errors.applicationDate}</p>
+              )}
+              {formData.applicationDate && (
+                <p className="text-xs text-gray-500 mt-1">
+                  有效期自动计算至 {format(addYears(new Date(formData.applicationDate), formData.patentType === 'invention' ? 20 : formData.patentType === 'utility' ? 10 : 15), 'yyyy年MM月dd日')}
+                </p>
               )}
             </div>
             <div>

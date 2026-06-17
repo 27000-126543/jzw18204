@@ -13,7 +13,7 @@ const patentTypeIcons: Record<string, React.ElementType> = {
 };
 
 export default function PatentList() {
-  const { patents, loadPatents } = useAppStore();
+  const { patents, loadPatents, loadReminders, loadDashboardStats } = useAppStore();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
@@ -32,7 +32,7 @@ export default function PatentList() {
   const handleDelete = async (id: string) => {
     try {
       await api.patents.delete(id);
-      await loadPatents();
+      await Promise.all([loadPatents(), loadReminders(), loadDashboardStats()]);
       setDeleteConfirm(null);
     } catch (error) {
       alert('删除失败，请重试');

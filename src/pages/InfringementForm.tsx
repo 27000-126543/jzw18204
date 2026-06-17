@@ -8,7 +8,7 @@ import type { InfringementInput } from '../../shared/types';
 
 export default function InfringementForm() {
   const navigate = useNavigate();
-  const { trademarks, patents, loadInfringements } = useAppStore();
+  const { trademarks, patents, loadInfringements, loadDashboardStats } = useAppStore();
   const [formData, setFormData] = useState<InfringementInput>({
     ipId: '',
     ipType: 'trademark',
@@ -40,7 +40,7 @@ export default function InfringementForm() {
     setLoading(true);
     try {
       await api.infringements.create(formData);
-      await loadInfringements();
+      await Promise.all([loadInfringements(), loadDashboardStats()]);
       navigate('/infringements');
     } catch (error) {
       alert(error instanceof Error ? error.message : '保存失败，请重试');

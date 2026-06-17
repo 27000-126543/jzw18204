@@ -9,6 +9,7 @@ import PatentList from './pages/PatentList';
 import PatentForm from './pages/PatentForm';
 import PatentDetail from './pages/PatentDetail';
 import ApplicationList from './pages/ApplicationList';
+import ApplicationForm from './pages/ApplicationForm';
 import LicenseList from './pages/LicenseList';
 import LicenseForm from './pages/LicenseForm';
 import InfringementList from './pages/InfringementList';
@@ -38,6 +39,7 @@ function App() {
           <Route path="/patents/:id/edit" element={<PatentForm />} />
           <Route path="/patents/:id" element={<PatentDetail />} />
           <Route path="/applications" element={<ApplicationList />} />
+          <Route path="/applications/new" element={<ApplicationForm />} />
           <Route path="/licenses" element={<LicenseList />} />
           <Route path="/licenses/new" element={<LicenseForm />} />
           <Route path="/infringements" element={<InfringementList />} />
