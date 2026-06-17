@@ -10,7 +10,7 @@ import type { Trademark, Application, License } from '../../shared/types';
 export default function TrademarkDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { reminders } = useAppStore();
+  const { reminders, isIpReminderHandled, isIpReminderSnoozed } = useAppStore();
   const [trademark, setTrademark] = useState<Trademark | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [licenses, setLicenses] = useState<License[]>([]);
@@ -167,7 +167,7 @@ export default function TrademarkDetail() {
                     <p className={`font-medium ${new Date(trademark.expiryDate) < new Date() ? 'text-red-600' : ''}`}>
                       {format(new Date(trademark.expiryDate), 'yyyy年MM月dd日')}
                     </p>
-                    {reminders.filter(r => r.ipId === trademark.id && r.ipType === 'trademark').map(r => (
+                    {reminders.filter(r => r.ipId === trademark.id && r.ipType === 'trademark' && !isIpReminderHandled(trademark.id, 'trademark') && !isIpReminderSnoozed(trademark.id, 'trademark')).map(r => (
                       <div
                         key={r.id}
                         className={`inline-flex items-center gap-1 mt-1 text-xs px-2 py-1 rounded-lg ${

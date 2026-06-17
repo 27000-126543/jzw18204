@@ -20,6 +20,7 @@ import licenseRoutes from './routes/licenses.js'
 import infringementRoutes from './routes/infringements.js'
 import statsRoutes from './routes/stats.js'
 import attachmentRoutes from './routes/attachments.js'
+import reminderRoutes from './routes/reminders.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -45,6 +46,7 @@ app.use('/api/licenses', licenseRoutes)
 app.use('/api/infringements', infringementRoutes)
 app.use('/api/stats', statsRoutes)
 app.use('/api/attachments', attachmentRoutes)
+app.use('/api/reminders', reminderRoutes)
 
 app.use(
   '/api/health',

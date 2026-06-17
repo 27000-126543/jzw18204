@@ -7,7 +7,7 @@ import { api } from '../services/api';
 import { format } from 'date-fns';
 
 export default function TrademarkList() {
-  const { trademarks, reminders, loadTrademarks, loadReminders, loadDashboardStats } = useAppStore();
+  const { trademarks, reminders, handledReminders, snoozedReminders, loadTrademarks, loadReminders, loadDashboardStats, isIpReminderHandled, isIpReminderSnoozed } = useAppStore();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
@@ -136,7 +136,7 @@ export default function TrademarkList() {
                           <span className={new Date(tm.expiryDate) < new Date() ? 'text-red-600' : ''}>
                             {format(new Date(tm.expiryDate), 'yyyy-MM-dd')}
                           </span>
-                          {reminders.filter(r => r.ipId === tm.id && r.ipType === 'trademark').map(r => (
+                          {reminders.filter(r => r.ipId === tm.id && r.ipType === 'trademark' && !isIpReminderHandled(tm.id, 'trademark') && !isIpReminderSnoozed(tm.id, 'trademark')).map(r => (
                             <Link
                               key={r.id}
                               to={`/trademarks/${tm.id}`}

@@ -80,6 +80,24 @@ export interface Reminder {
   relatedId?: string;
 }
 
+export interface HandledReminder {
+  id: string;
+  reminderId: string;
+  ipId: string;
+  ipType: 'trademark' | 'patent';
+  handledAt: string;
+  note?: string;
+}
+
+export interface SnoozedReminder {
+  id: string;
+  reminderId: string;
+  ipId: string;
+  ipType: 'trademark' | 'patent';
+  snoozedAt: string;
+  snoozeUntil: string;
+}
+
 export interface DashboardStats {
   totalTrademarks: number;
   totalPatents: number;

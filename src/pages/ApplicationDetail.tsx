@@ -63,10 +63,11 @@ export default function ApplicationDetail() {
   };
 
   const handleFileClick = (fileUrl: string) => {
-    if (fileUrl.startsWith('http')) {
+    const fileName = fileUrl.split('/').pop() || fileUrl;
+    if (fileUrl.startsWith('http') || fileUrl.startsWith('/api/')) {
       window.open(fileUrl, '_blank', 'noopener,noreferrer');
     } else {
-      setPreviewFile({ url: fileUrl, name: fileUrl.split('/').pop() || fileUrl });
+      setPreviewFile({ url: fileUrl, name: fileName });
     }
   };
 

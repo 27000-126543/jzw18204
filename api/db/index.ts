@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import type { Trademark, Patent, Application, ApplicationNote, License, Infringement } from '../../shared/types';
+import type { Trademark, Patent, Application, ApplicationNote, License, Infringement, HandledReminder, SnoozedReminder } from '../../shared/types';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +16,8 @@ interface DatabaseData {
   applicationNotes: Record<string, ApplicationNote[]>;
   licenses: License[];
   infringements: Infringement[];
+  handledReminders: HandledReminder[];
+  snoozedReminders: SnoozedReminder[];
 }
 
 let data: DatabaseData = {
@@ -25,6 +27,8 @@ let data: DatabaseData = {
   applicationNotes: {},
   licenses: [],
   infringements: [],
+  handledReminders: [],
+  snoozedReminders: [],
 };
 
 let isInitialized = false;
@@ -39,7 +43,17 @@ export function loadData(): DatabaseData {
   if (fs.existsSync(dataFile)) {
     try {
       const content = fs.readFileSync(dataFile, 'utf-8');
-      return JSON.parse(content);
+      const parsed = JSON.parse(content);
+      return {
+        trademarks: parsed.trademarks || [],
+        patents: parsed.patents || [],
+        applications: parsed.applications || [],
+        applicationNotes: parsed.applicationNotes || {},
+        licenses: parsed.licenses || [],
+        infringements: parsed.infringements || [],
+        handledReminders: parsed.handledReminders || [],
+        snoozedReminders: parsed.snoozedReminders || [],
+      };
     } catch (error) {
       console.error('Error loading data file:', error);
     }
@@ -51,6 +65,8 @@ export function loadData(): DatabaseData {
     applicationNotes: {},
     licenses: [],
     infringements: [],
+    handledReminders: [],
+    snoozedReminders: [],
   };
 }
 

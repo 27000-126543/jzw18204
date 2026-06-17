@@ -124,6 +124,92 @@ router.get('/records', (_req: Request, res: Response) => {
   }
 });
 
+router.get('/lookup/:filename', (req: Request, res: Response) => {
+  try {
+    const { filename } = req.params;
+    const records = loadRecords();
+    
+    let record = records.find(r => r.storedName === filename || r.originalName === filename);
+    
+    if (!record) {
+      const filePath = path.join(attachmentsDir, filename);
+      if (fs.existsSync(filePath)) {
+        const stats = fs.statSync(filePath);
+        const id = path.parse(filename).name;
+        record = {
+          id,
+          originalName: filename,
+          storedName: filename,
+          mimeType: 'application/octet-stream',
+          size: stats.size,
+          url: `/api/attachments/files/${filename}`,
+          createdAt: stats.birthtime.toISOString(),
+        };
+      }
+    }
+
+    if (record) {
+      res.json(record);
+    } else {
+      res.status(404).json({ error: 'File not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to lookup file' });
+  }
+});
+
+router.get('/resolve/:fileUrl', (req: Request, res: Response) => {
+  try {
+    const { fileUrl } = req.params;
+    const decodedUrl = decodeURIComponent(fileUrl);
+    
+    if (decodedUrl.startsWith('http://') || decodedUrl.startsWith('https://')) {
+      res.json({ type: 'external', url: decodedUrl });
+      return;
+    }
+    
+    if (decodedUrl.startsWith('/api/attachments/files/')) {
+      const filename = decodedUrl.replace('/api/attachments/files/', '');
+      const records = loadRecords();
+      const record = records.find(r => r.storedName === filename);
+      if (record) {
+        res.json({ type: 'system', url: decodedUrl, record });
+      } else {
+        res.json({ type: 'system', url: decodedUrl });
+      }
+      return;
+    }
+    
+    const records = loadRecords();
+    let record = records.find(r => r.storedName === decodedUrl || r.originalName === decodedUrl);
+    
+    if (!record) {
+      const filePath = path.join(attachmentsDir, decodedUrl);
+      if (fs.existsSync(filePath)) {
+        const stats = fs.statSync(filePath);
+        const id = path.parse(decodedUrl).name;
+        record = {
+          id,
+          originalName: decodedUrl,
+          storedName: decodedUrl,
+          mimeType: 'application/octet-stream',
+          size: stats.size,
+          url: `/api/attachments/files/${decodedUrl}`,
+          createdAt: stats.birthtime.toISOString(),
+        };
+      }
+    }
+
+    if (record) {
+      res.json({ type: 'system', url: record.url, record });
+    } else {
+      res.json({ type: 'unknown', url: decodedUrl });
+    }
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to resolve file' });
+  }
+});
+
 router.delete('/:id', (req: Request, res: Response) => {
   try {
     const { id } = req.params;

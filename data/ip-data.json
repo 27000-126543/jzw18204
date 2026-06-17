@@ -437,5 +437,7 @@
       "notes": "双方已达成和解协议，对方已停止侵权行为并支付赔偿金",
       "createdAt": "2026-06-17T20:13:43.281Z"
     }
-  ]
+  ],
+  "handledReminders": [],
+  "snoozedReminders": []
 }

@@ -1,6 +1,34 @@
 import { v4 as uuidv4 } from 'uuid';
 import { getDatabase, saveData } from '../db';
 import type { Application, ApplicationInput, ApplicationNote } from '../../shared/types';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const attachmentsDir = path.join(__dirname, '..', '..', 'data', 'attachments');
+
+function resolveFileUrl(fileUrl: string): string {
+  if (!fileUrl) return fileUrl;
+  
+  if (fileUrl.startsWith('http://') || fileUrl.startsWith('https://')) {
+    return fileUrl;
+  }
+  
+  if (fileUrl.startsWith('/api/attachments/files/')) {
+    return fileUrl;
+  }
+  
+  const basename = path.basename(fileUrl);
+  const filePath = path.join(attachmentsDir, basename);
+  
+  if (fs.existsSync(filePath)) {
+    return `/api/attachments/files/${basename}`;
+  }
+  
+  return fileUrl;
+}
 
 export class ApplicationRepository {
   findAll(): Application[] {
@@ -79,7 +107,8 @@ export class ApplicationRepository {
     const db = getDatabase();
     const id = uuidv4();
     const noteDate = date || new Date().toISOString().split('T')[0];
-    const note: ApplicationNote = { id, date: noteDate, content, fileUrl };
+    const resolvedFileUrl = fileUrl ? resolveFileUrl(fileUrl) : undefined;
+    const note: ApplicationNote = { id, date: noteDate, content, fileUrl: resolvedFileUrl };
     
     if (!db.applicationNotes[applicationId]) {
       db.applicationNotes[applicationId] = [];

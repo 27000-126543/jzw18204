@@ -11,6 +11,8 @@ import type {
   ApplicationInput,
   LicenseInput,
   InfringementInput,
+  HandledReminder,
+  SnoozedReminder,
 } from '../../shared/types';
 
 const API_BASE = '/api';
@@ -96,6 +98,19 @@ export const api = {
       return response.json();
     },
     getFileUrl: (url: string) => url.startsWith('http') ? url : `/api${url.startsWith('/') ? '' : '/'}${url}`,
+  },
+
+  reminders: {
+    getHandled: () => request<HandledReminder[]>('/reminders/handled'),
+    getSnoozed: () => request<SnoozedReminder[]>('/reminders/snoozed'),
+    markHandled: (id: string, ipId: string, ipType: 'trademark' | 'patent', note?: string) =>
+      request<HandledReminder>(`/reminders/${id}/handle`, { method: 'POST', body: JSON.stringify({ ipId, ipType, note }) }),
+    markSnoozed: (id: string, ipId: string, ipType: 'trademark' | 'patent', days?: number) =>
+      request<SnoozedReminder>(`/reminders/${id}/snooze`, { method: 'POST', body: JSON.stringify({ ipId, ipType, days }) }),
+    unmarkHandled: (id: string) => request<{ success: boolean }>(`/reminders/${id}/handle`, { method: 'DELETE' }),
+    unmarkSnoozed: (id: string) => request<{ success: boolean }>(`/reminders/${id}/snooze`, { method: 'DELETE' }),
+    getStatus: (ipType: 'trademark' | 'patent', ipId: string) =>
+      request<{ isHandled: boolean; isSnoozed: boolean }>(`/reminders/status/${ipType}/${ipId}`),
   },
 };
 
