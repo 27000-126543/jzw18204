@@ -1,0 +1,441 @@
+{
+  "trademarks": [
+    {
+      "id": "5f368f89-7add-40bb-8711-317b815c3ea1",
+      "type": "trademark",
+      "applicationNumber": "CN20200012345",
+      "name": "创新科技",
+      "category": "科技服务",
+      "region": "CN",
+      "applicationDate": "2020-03-15",
+      "grantDate": "2021-06-20",
+      "expiryDate": "2026-07-07",
+      "status": "granted",
+      "trademarkClass": [
+        "第9类",
+        "第35类",
+        "第42类"
+      ],
+      "registrationNumber": "12345678",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "8685920c-90c0-4d2e-a0b9-57229ec03da2",
+      "type": "trademark",
+      "applicationNumber": "CN20210023456",
+      "name": "智联未来",
+      "category": "通讯服务",
+      "region": "CN",
+      "applicationDate": "2021-05-10",
+      "grantDate": "2022-08-15",
+      "expiryDate": "2026-08-31",
+      "status": "granted",
+      "trademarkClass": [
+        "第9类",
+        "第38类"
+      ],
+      "registrationNumber": "23456789",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "73fa9d15-f627-4c7c-bf58-70e49cc51a22",
+      "type": "trademark",
+      "applicationNumber": "CN20220034567",
+      "name": "数字方舟",
+      "category": "软件服务",
+      "region": "CN",
+      "applicationDate": "2022-07-20",
+      "grantDate": "2023-10-25",
+      "expiryDate": "2026-10-15",
+      "status": "granted",
+      "trademarkClass": [
+        "第9类",
+        "第41类",
+        "第42类"
+      ],
+      "registrationNumber": "34567890",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "f5dd25cb-573e-4a9f-b082-ca60dddf1230",
+      "type": "trademark",
+      "applicationNumber": "CN20230045678",
+      "name": "云端智慧",
+      "category": "云计算",
+      "region": "CN",
+      "applicationDate": "2023-02-18",
+      "grantDate": "2024-05-22",
+      "expiryDate": "2027-04-13",
+      "status": "granted",
+      "trademarkClass": [
+        "第9类",
+        "第35类",
+        "第42类"
+      ],
+      "registrationNumber": "45678901",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "cb729d1e-5273-4e0c-8b3b-5306c9e433ac",
+      "type": "trademark",
+      "applicationNumber": "CN20240056789",
+      "name": "智慧领航",
+      "category": "人工智能",
+      "region": "CN",
+      "applicationDate": "2024-01-15",
+      "expiryDate": "2036-06-14",
+      "status": "pending",
+      "trademarkClass": [
+        "第9类",
+        "第42类"
+      ],
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "1ca48cd7-1989-4fd2-b444-0856288f3d92",
+      "type": "trademark",
+      "applicationNumber": "US20220000123",
+      "name": "TechVision",
+      "category": "Technology",
+      "region": "US",
+      "applicationDate": "2022-04-10",
+      "grantDate": "2023-11-20",
+      "expiryDate": "2027-01-03",
+      "status": "granted",
+      "trademarkClass": [
+        "Class 9",
+        "Class 42"
+      ],
+      "registrationNumber": "US1234567",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "6130c543-9eb5-4b3d-a69e-ad6a64293155",
+      "type": "trademark",
+      "applicationNumber": "EU20230000456",
+      "name": "SmartLink",
+      "category": "Communication",
+      "region": "EU",
+      "applicationDate": "2023-06-25",
+      "grantDate": "2024-03-15",
+      "expiryDate": "2027-10-30",
+      "status": "granted",
+      "trademarkClass": [
+        "Class 9",
+        "Class 38"
+      ],
+      "registrationNumber": "EU0123456",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    }
+  ],
+  "patents": [
+    {
+      "id": "2e855623-4436-4cb9-84f0-6011bfdc63dd",
+      "type": "patent",
+      "applicationNumber": "CN202010123456.7",
+      "name": "一种基于深度学习的图像识别方法",
+      "category": "人工智能",
+      "region": "CN",
+      "applicationDate": "2020-02-28",
+      "grantDate": "2022-09-15",
+      "expiryDate": "2026-08-01",
+      "status": "granted",
+      "patentType": "invention",
+      "inventor": "张三、李四",
+      "applicant": "创新科技有限公司",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "20605884-da59-4e45-8d46-ab99530f274d",
+      "type": "patent",
+      "applicationNumber": "CN202120234567.8",
+      "name": "一种可折叠电子设备支架",
+      "category": "机械结构",
+      "region": "CN",
+      "applicationDate": "2021-04-12",
+      "grantDate": "2022-01-20",
+      "expiryDate": "2026-09-25",
+      "status": "granted",
+      "patentType": "utility",
+      "inventor": "王五",
+      "applicant": "创新科技有限公司",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "17294b2e-fd8f-4c73-8b54-aaa3084da716",
+      "type": "patent",
+      "applicationNumber": "CN202230345678.9",
+      "name": "智能终端设备",
+      "category": "外观设计",
+      "region": "CN",
+      "applicationDate": "2022-08-05",
+      "grantDate": "2023-03-10",
+      "expiryDate": "2026-12-14",
+      "status": "granted",
+      "patentType": "design",
+      "inventor": "设计团队",
+      "applicant": "创新科技有限公司",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "e930b3f2-cb57-40d1-b763-0657caae8daa",
+      "type": "patent",
+      "applicationNumber": "CN202310456789.0",
+      "name": "一种分布式数据存储系统及方法",
+      "category": "云计算",
+      "region": "CN",
+      "applicationDate": "2023-05-18",
+      "expiryDate": "2036-06-14",
+      "status": "pending",
+      "patentType": "invention",
+      "inventor": "赵六、钱七",
+      "applicant": "创新科技有限公司",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "ecf022b0-c68c-4696-b450-4f7d453f73d0",
+      "type": "patent",
+      "applicationNumber": "CN202410123456.1",
+      "name": "一种自然语言处理模型训练方法",
+      "category": "人工智能",
+      "region": "CN",
+      "applicationDate": "2024-02-20",
+      "expiryDate": "2036-06-14",
+      "status": "pending",
+      "patentType": "invention",
+      "inventor": "孙八、周九",
+      "applicant": "创新科技有限公司",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "3725f7b6-3477-4d4f-b91f-21593fc21aeb",
+      "type": "patent",
+      "applicationNumber": "US20221000123",
+      "name": "Machine Learning Based Image Recognition System",
+      "category": "AI Technology",
+      "region": "US",
+      "applicationDate": "2022-03-15",
+      "grantDate": "2024-01-20",
+      "expiryDate": "2027-02-22",
+      "status": "granted",
+      "patentType": "invention",
+      "inventor": "Zhang San, Li Si",
+      "applicant": "Innovation Tech Co., Ltd.",
+      "createdAt": "2026-06-17T20:13:43.281Z",
+      "updatedAt": "2026-06-17T20:13:43.281Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "6fe70173-9137-417b-82f7-8ea954fdc82f",
+      "ipId": "cb729d1e-5273-4e0c-8b3b-5306c9e433ac",
+      "ipType": "trademark",
+      "status": "examining",
+      "agency": "北京市集佳律师事务所",
+      "notes": [
+        {
+          "id": "d831197b-e848-4ae1-b3ca-3e9460db92b5",
+          "date": "2024-01-15",
+          "content": "提交商标注册申请"
+        },
+        {
+          "id": "72884f93-954a-4469-b716-ef601f66d7c7",
+          "date": "2024-02-10",
+          "content": "收到商标局受理通知书",
+          "fileUrl": "/files/acceptance-notice.pdf"
+        },
+        {
+          "id": "5bf6f1ae-fb5d-4841-8467-b51a1a399db0",
+          "date": "2024-04-15",
+          "content": "进入实质审查阶段"
+        }
+      ],
+      "createdAt": "2024-01-20T10:00:00.000Z"
+    },
+    {
+      "id": "c3059ec0-b0ce-478b-8502-e9d382b631be",
+      "ipId": "e930b3f2-cb57-40d1-b763-0657caae8daa",
+      "ipType": "patent",
+      "status": "publication",
+      "agency": "上海专利商标事务所有限公司",
+      "notes": [
+        {
+          "id": "1bbf7328-fce2-4698-86ad-3336cafa1504",
+          "date": "2023-05-18",
+          "content": "提交发明专利申请"
+        },
+        {
+          "id": "9f526e0a-bb60-41ff-81f1-788076a2c5c7",
+          "date": "2023-06-25",
+          "content": "收到专利局受理通知书",
+          "fileUrl": "/files/patent-acceptance.pdf"
+        },
+        {
+          "id": "13556b7f-7bef-4b0f-9f39-d17713fb42e9",
+          "date": "2023-11-20",
+          "content": "专利申请公布",
+          "fileUrl": "/files/publication-notice.pdf"
+        }
+      ],
+      "createdAt": "2023-06-01T10:00:00.000Z"
+    },
+    {
+      "id": "cbaf0502-c8e1-4f99-b232-ccc0ef60c4b0",
+      "ipId": "ecf022b0-c68c-4696-b450-4f7d453f73d0",
+      "ipType": "patent",
+      "status": "accepted",
+      "agency": "广州三环专利商标代理有限公司",
+      "notes": [
+        {
+          "id": "3e9cc194-a563-45e3-8c61-2b89cf21a699",
+          "date": "2024-02-20",
+          "content": "提交发明专利申请"
+        },
+        {
+          "id": "f774e473-14a7-4c5c-b86d-15ef1afe321f",
+          "date": "2024-03-15",
+          "content": "收到专利局受理通知书",
+          "fileUrl": "/files/patent-acceptance-2.pdf"
+        }
+      ],
+      "createdAt": "2024-03-01T10:00:00.000Z"
+    }
+  ],
+  "applicationNotes": {
+    "6fe70173-9137-417b-82f7-8ea954fdc82f": [
+      {
+        "id": "d831197b-e848-4ae1-b3ca-3e9460db92b5",
+        "date": "2024-01-15",
+        "content": "提交商标注册申请"
+      },
+      {
+        "id": "72884f93-954a-4469-b716-ef601f66d7c7",
+        "date": "2024-02-10",
+        "content": "收到商标局受理通知书",
+        "fileUrl": "/files/acceptance-notice.pdf"
+      },
+      {
+        "id": "5bf6f1ae-fb5d-4841-8467-b51a1a399db0",
+        "date": "2024-04-15",
+        "content": "进入实质审查阶段"
+      }
+    ],
+    "c3059ec0-b0ce-478b-8502-e9d382b631be": [
+      {
+        "id": "1bbf7328-fce2-4698-86ad-3336cafa1504",
+        "date": "2023-05-18",
+        "content": "提交发明专利申请"
+      },
+      {
+        "id": "9f526e0a-bb60-41ff-81f1-788076a2c5c7",
+        "date": "2023-06-25",
+        "content": "收到专利局受理通知书",
+        "fileUrl": "/files/patent-acceptance.pdf"
+      },
+      {
+        "id": "13556b7f-7bef-4b0f-9f39-d17713fb42e9",
+        "date": "2023-11-20",
+        "content": "专利申请公布",
+        "fileUrl": "/files/publication-notice.pdf"
+      }
+    ],
+    "cbaf0502-c8e1-4f99-b232-ccc0ef60c4b0": [
+      {
+        "id": "3e9cc194-a563-45e3-8c61-2b89cf21a699",
+        "date": "2024-02-20",
+        "content": "提交发明专利申请"
+      },
+      {
+        "id": "f774e473-14a7-4c5c-b86d-15ef1afe321f",
+        "date": "2024-03-15",
+        "content": "收到专利局受理通知书",
+        "fileUrl": "/files/patent-acceptance-2.pdf"
+      }
+    ]
+  },
+  "licenses": [
+    {
+      "id": "b832937f-5183-4186-bd68-7c03350084f6",
+      "trademarkId": "5f368f89-7add-40bb-8711-317b815c3ea1",
+      "trademarkName": "创新科技",
+      "partnerName": "北京科技发展有限公司",
+      "scope": "中国大陆地区，非独占性使用许可，用于产品包装及宣传推广",
+      "startDate": "2023-01-01",
+      "endDate": "2026-08-16",
+      "status": "active",
+      "createdAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "a1a4e61f-b4e2-471a-92b6-38796c2e4d48",
+      "trademarkId": "8685920c-90c0-4d2e-a0b9-57229ec03da2",
+      "trademarkName": "智联未来",
+      "partnerName": "上海智能科技有限公司",
+      "scope": "华东地区，独占性使用许可，用于智能设备生产及销售",
+      "startDate": "2023-06-01",
+      "endDate": "2027-01-03",
+      "status": "active",
+      "createdAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "b0b8097a-38f3-4e8d-912d-5be939a96c9c",
+      "trademarkId": "73fa9d15-f627-4c7c-bf58-70e49cc51a22",
+      "trademarkName": "数字方舟",
+      "partnerName": "深圳数字技术有限公司",
+      "scope": "华南地区，非独占性使用许可，用于软件产品销售",
+      "startDate": "2022-01-01",
+      "endDate": "2024-12-31",
+      "status": "pending_renewal",
+      "createdAt": "2026-06-17T20:13:43.281Z"
+    }
+  ],
+  "infringements": [
+    {
+      "id": "8c9de8ac-205d-4ca1-bd2a-ad67ee0e9bf0",
+      "ipId": "5f368f89-7add-40bb-8711-317b815c3ea1",
+      "ipType": "trademark",
+      "ipName": "创新科技",
+      "description": "发现某电商平台上有商家未经授权使用\"创新科技\"商标销售同类产品",
+      "foundDate": "2024-03-10",
+      "infringer": "某电商店铺",
+      "status": "letter_sent",
+      "notes": "已发送律师函，对方正在沟通中",
+      "createdAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "9bea42fa-155d-4458-aff1-682cca8c4031",
+      "ipId": "2e855623-4436-4cb9-84f0-6011bfdc63dd",
+      "ipType": "patent",
+      "ipName": "一种基于深度学习的图像识别方法",
+      "description": "发现某公司生产的图像识别设备涉嫌侵犯我司发明专利",
+      "foundDate": "2024-05-15",
+      "infringer": "某某科技有限公司",
+      "status": "investigating",
+      "notes": "正在收集证据，准备进行技术比对",
+      "createdAt": "2026-06-17T20:13:43.281Z"
+    },
+    {
+      "id": "a80e8688-f5f4-4eac-bbae-5c76c7caeb70",
+      "ipId": "8685920c-90c0-4d2e-a0b9-57229ec03da2",
+      "ipType": "trademark",
+      "ipName": "智联未来",
+      "description": "发现某公司在其产品包装上使用与\"智联未来\"近似的商标",
+      "foundDate": "2024-01-20",
+      "infringer": "某某通讯设备公司",
+      "status": "settled",
+      "notes": "双方已达成和解协议，对方已停止侵权行为并支付赔偿金",
+      "createdAt": "2026-06-17T20:13:43.281Z"
+    }
+  ]
+}
