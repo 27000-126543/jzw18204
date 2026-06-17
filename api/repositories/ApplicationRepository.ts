@@ -75,11 +75,11 @@ export class ApplicationRepository {
     return false;
   }
 
-  addNote(applicationId: string, content: string, fileUrl?: string): ApplicationNote {
+  addNote(applicationId: string, content: string, fileUrl?: string, date?: string): ApplicationNote {
     const db = getDatabase();
     const id = uuidv4();
-    const date = new Date().toISOString().split('T')[0];
-    const note: ApplicationNote = { id, date, content, fileUrl };
+    const noteDate = date || new Date().toISOString().split('T')[0];
+    const note: ApplicationNote = { id, date: noteDate, content, fileUrl };
     
     if (!db.applicationNotes[applicationId]) {
       db.applicationNotes[applicationId] = [];

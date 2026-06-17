@@ -66,8 +66,8 @@ router.delete('/:id', (req: Request, res: Response) => {
 router.post('/:id/notes', (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const { content, fileUrl } = req.body;
-    const note = applicationRepository.addNote(id, content, fileUrl);
+    const { content, fileUrl, date } = req.body;
+    const note = applicationRepository.addNote(id, content, fileUrl, date);
     res.status(201).json(note);
   } catch (error) {
     res.status(500).json({ error: 'Failed to add note' });

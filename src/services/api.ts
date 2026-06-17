@@ -55,8 +55,8 @@ export const api = {
     create: (data: ApplicationInput) => request<Application>('/applications', { method: 'POST', body: JSON.stringify(data) }),
     update: (id: string, data: Partial<ApplicationInput>) => request<Application>(`/applications/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     delete: (id: string) => request<{ success: boolean }>(`/applications/${id}`, { method: 'DELETE' }),
-    addNote: (id: string, content: string, fileUrl?: string) =>
-      request(`/applications/${id}/notes`, { method: 'POST', body: JSON.stringify({ content, fileUrl }) }),
+    addNote: (id: string, content: string, fileUrl?: string, date?: string) =>
+      request(`/applications/${id}/notes`, { method: 'POST', body: JSON.stringify({ content, fileUrl, date }) }),
   },
 
   licenses: {

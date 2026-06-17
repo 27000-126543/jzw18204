@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Save, X, Plus, Paperclip, Trash2, FileText } from 'lucide-react';
+import { ArrowLeft, Save, X, Plus, Paperclip, Trash2, FileText, ExternalLink, Download } from 'lucide-react';
 import { api } from '../services/api';
 import { useAppStore } from '../store/useAppStore';
 import { format } from 'date-fns';
@@ -30,8 +30,27 @@ export default function ApplicationForm() {
   ]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const [previewFile, setPreviewFile] = useState<{ url: string; name: string } | null>(null);
 
   const availableIp = ipType === 'trademark' ? trademarks : patents;
+
+  const handleFileClick = (fileUrl: string) => {
+    const fileName = fileUrl.split('/').pop() || fileUrl;
+    if (fileUrl.startsWith('http')) {
+      window.open(fileUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      setPreviewFile({ url: fileUrl, name: fileName });
+    }
+  };
+
+  const getFileIcon = (fileName: string) => {
+    const ext = fileName.split('.').pop()?.toLowerCase();
+    if (['pdf'].includes(ext || '')) return '📄';
+    if (['doc', 'docx'].includes(ext || '')) return '📝';
+    if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext || '')) return '🖼️';
+    if (['zip', 'rar', '7z'].includes(ext || '')) return '📦';
+    return '📎';
+  };
 
   const handleIpTypeChange = (type: 'trademark' | 'patent') => {
     setIpType(type);
@@ -77,7 +96,8 @@ export default function ApplicationForm() {
           await api.applications.addNote(
             application.id,
             note.content,
-            note.fileUrl || undefined
+            note.fileUrl || undefined,
+            note.date
           );
         }
       }
@@ -241,15 +261,14 @@ export default function ApplicationForm() {
                         placeholder="输入文件链接或名称，如：商标受理通知书.pdf"
                       />
                       {note.fileUrl && (
-                        <a
-                          href={note.fileUrl.startsWith('http') ? note.fileUrl : '#'}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <button
+                          type="button"
+                          onClick={() => handleFileClick(note.fileUrl)}
                           className="p-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors flex items-center gap-1 text-sm text-gray-600"
                         >
-                          <FileText size={16} />
-                          打开
-                        </a>
+                          <span className="text-base">{getFileIcon(note.fileUrl)}</span>
+                          {note.fileUrl.startsWith('http') ? '打开' : '预览'}
+                        </button>
                       )}
                     </div>
                   </div>
@@ -279,6 +298,63 @@ export default function ApplicationForm() {
           </button>
         </div>
       </form>
+
+      {previewFile && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setPreviewFile(null)}>
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                <span className="text-2xl">{getFileIcon(previewFile.name)}</span>
+                附件预览
+              </h3>
+              <button
+                onClick={() => setPreviewFile(null)}
+                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                <X size={20} className="text-gray-500" />
+              </button>
+            </div>
+            <div className="p-6">
+              <div className="bg-gray-50 rounded-xl p-8 mb-6 text-center">
+                <div className="text-6xl mb-4">{getFileIcon(previewFile.name)}</div>
+                <h4 className="font-semibold text-gray-900 text-lg mb-2">{previewFile.name}</h4>
+                <p className="text-sm text-gray-500">文件路径：{previewFile.url}</p>
+              </div>
+              <div className="bg-blue-50 rounded-xl p-4 mb-6">
+                <p className="text-sm text-blue-700">
+                  <strong>提示：</strong>此文件为本地文件或内部文档，请确认文件路径正确后手动打开。
+                  如果是网络链接，请确保已连接到相应的网络环境。
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => {
+                    if (previewFile.url.startsWith('http')) {
+                      window.open(previewFile.url, '_blank', 'noopener,noreferrer');
+                    } else {
+                      navigator.clipboard.writeText(previewFile.url);
+                      alert('文件路径已复制到剪贴板！');
+                    }
+                  }}
+                  className="flex-1 btn-primary flex items-center justify-center gap-2"
+                >
+                  {previewFile.url.startsWith('http') ? (
+                    <><ExternalLink size={18} /> 在新窗口打开</>
+                  ) : (
+                    <><Download size={18} /> 复制路径到剪贴板</>
+                  )}
+                </button>
+                <button
+                  onClick={() => setPreviewFile(null)}
+                  className="px-6 py-2 border border-gray-300 rounded-xl font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  关闭
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

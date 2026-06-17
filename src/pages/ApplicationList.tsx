@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ClipboardList, Plus, Search, Filter, Building2, Calendar, ChevronRight, FileText, Paperclip } from 'lucide-react';
+import { ClipboardList, Plus, Search, Filter, Building2, Calendar, ChevronRight, FileText, Paperclip, X, Download, ExternalLink } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { StatusBadge } from '../components/common/Badges';
 import { format } from 'date-fns';
@@ -19,6 +19,7 @@ export default function ApplicationList() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
+  const [previewFile, setPreviewFile] = useState<{ url: string; name: string } | null>(null);
 
   const getIpName = (ipId: string, ipType: string) => {
     if (ipType === 'trademark') {
@@ -37,6 +38,24 @@ export default function ApplicationList() {
     const matchesType = typeFilter === 'all' || app.ipType === typeFilter;
     return matchesSearch && matchesStatus && matchesType;
   });
+
+  const handleFileClick = (fileUrl: string) => {
+    const fileName = fileUrl.split('/').pop() || fileUrl;
+    if (fileUrl.startsWith('http')) {
+      window.open(fileUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      setPreviewFile({ url: fileUrl, name: fileName });
+    }
+  };
+
+  const getFileIcon = (fileName: string) => {
+    const ext = fileName.split('.').pop()?.toLowerCase();
+    if (['pdf'].includes(ext || '')) return '📄';
+    if (['doc', 'docx'].includes(ext || '')) return '📝';
+    if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext || '')) return '🖼️';
+    if (['zip', 'rar', '7z'].includes(ext || '')) return '📦';
+    return '📎';
+  };
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -144,15 +163,15 @@ export default function ApplicationList() {
                               <div className="flex items-center gap-2 mb-1">
                                 <span className="text-xs text-gray-500">{note.date}</span>
                                 {note.fileUrl && (
-                                  <a
-                                    href={note.fileUrl.startsWith('http') ? note.fileUrl : '#'}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-xs text-primary-600 hover:text-primary-700 bg-primary-50 px-2 py-0.5 rounded"
+                                  <button
+                                    type="button"
+                                    onClick={() => handleFileClick(note.fileUrl!)}
+                                    className="inline-flex items-center gap-1 text-xs text-primary-600 hover:text-primary-700 bg-primary-50 px-2 py-0.5 rounded transition-colors hover:bg-primary-100"
                                   >
-                                    <Paperclip size={12} />
+                                    <span className="text-sm">{getFileIcon(note.fileUrl)}</span>
                                     {note.fileUrl.split('/').pop() || '查看附件'}
-                                  </a>
+                                    {note.fileUrl.startsWith('http') && <ExternalLink size={10} />}
+                                  </button>
                                 )}
                               </div>
                               <p className="text-sm text-gray-700">{note.content}</p>
@@ -168,6 +187,63 @@ export default function ApplicationList() {
           )}
         </div>
       </div>
+
+      {previewFile && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setPreviewFile(null)}>
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                <span className="text-2xl">{getFileIcon(previewFile.name)}</span>
+                附件预览
+              </h3>
+              <button
+                onClick={() => setPreviewFile(null)}
+                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                <X size={20} className="text-gray-500" />
+              </button>
+            </div>
+            <div className="p-6">
+              <div className="bg-gray-50 rounded-xl p-8 mb-6 text-center">
+                <div className="text-6xl mb-4">{getFileIcon(previewFile.name)}</div>
+                <h4 className="font-semibold text-gray-900 text-lg mb-2">{previewFile.name}</h4>
+                <p className="text-sm text-gray-500">文件路径：{previewFile.url}</p>
+              </div>
+              <div className="bg-blue-50 rounded-xl p-4 mb-6">
+                <p className="text-sm text-blue-700">
+                  <strong>提示：</strong>此文件为本地文件或内部文档，请确认文件路径正确后手动打开。
+                  如果是网络链接，请确保已连接到相应的网络环境。
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => {
+                    if (previewFile.url.startsWith('http')) {
+                      window.open(previewFile.url, '_blank', 'noopener,noreferrer');
+                    } else {
+                      navigator.clipboard.writeText(previewFile.url);
+                      alert('文件路径已复制到剪贴板！');
+                    }
+                  }}
+                  className="flex-1 btn-primary flex items-center justify-center gap-2"
+                >
+                  {previewFile.url.startsWith('http') ? (
+                    <><ExternalLink size={18} /> 在新窗口打开</>
+                  ) : (
+                    <><Download size={18} /> 复制路径到剪贴板</>
+                  )}
+                </button>
+                <button
+                  onClick={() => setPreviewFile(null)}
+                  className="px-6 py-2 border border-gray-300 rounded-xl font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  关闭
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
