@@ -41,7 +41,7 @@ export default function ApplicationList() {
 
   const handleFileClick = (fileUrl: string) => {
     const fileName = fileUrl.split('/').pop() || fileUrl;
-    if (fileUrl.startsWith('http')) {
+    if (fileUrl.startsWith('http') || fileUrl.startsWith('/api/')) {
       window.open(fileUrl, '_blank', 'noopener,noreferrer');
     } else {
       setPreviewFile({ url: fileUrl, name: fileName });
@@ -116,9 +116,10 @@ export default function ApplicationList() {
             filteredApplications.map((app) => {
               const ipName = getIpName(app.ipId, app.ipType);
               return (
-                <div
+                <Link
                   key={app.id}
-                  className="border border-gray-200 rounded-xl p-5 hover:shadow-md transition-all"
+                  to={`/applications/${app.id}`}
+                  className="block border border-gray-200 rounded-xl p-5 hover:shadow-md transition-all hover:border-primary-300"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-4">
@@ -181,7 +182,7 @@ export default function ApplicationList() {
                       </div>
                     </div>
                   )}
-                </div>
+                </Link>
               );
             })
           )}

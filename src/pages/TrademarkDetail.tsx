@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Edit2, Calendar, MapPin, Hash, Building, User, FileText, Clock } from 'lucide-react';
+import { ArrowLeft, Edit2, Calendar, MapPin, Hash, Building, User, FileText, Clock, AlertTriangle } from 'lucide-react';
 import { api } from '../services/api';
 import { StatusBadge, RegionBadge } from '../components/common/Badges';
+import { useAppStore } from '../store/useAppStore';
 import { format } from 'date-fns';
 import type { Trademark, Application, License } from '../../shared/types';
 
 export default function TrademarkDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { reminders } = useAppStore();
   const [trademark, setTrademark] = useState<Trademark | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [licenses, setLicenses] = useState<License[]>([]);
@@ -155,17 +157,42 @@ export default function TrademarkDetail() {
                   </div>
                 </div>
               )}
-              <div className="flex items-start gap-3">
-                <div className={`p-2 rounded-lg ${new Date(trademark.expiryDate) < new Date() ? 'bg-red-100' : 'bg-amber-100'}`}>
-                  <Clock size={18} className={new Date(trademark.expiryDate) < new Date() ? 'text-red-600' : 'text-amber-600'} />
+              {trademark.expiryDate ? (
+                <div className="flex items-start gap-3">
+                  <div className={`p-2 rounded-lg ${new Date(trademark.expiryDate) < new Date() ? 'bg-red-100' : 'bg-amber-100'}`}>
+                    <Clock size={18} className={new Date(trademark.expiryDate) < new Date() ? 'text-red-600' : 'text-amber-600'} />
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">有效期至</p>
+                    <p className={`font-medium ${new Date(trademark.expiryDate) < new Date() ? 'text-red-600' : ''}`}>
+                      {format(new Date(trademark.expiryDate), 'yyyy年MM月dd日')}
+                    </p>
+                    {reminders.filter(r => r.ipId === trademark.id && r.ipType === 'trademark').map(r => (
+                      <div
+                        key={r.id}
+                        className={`inline-flex items-center gap-1 mt-1 text-xs px-2 py-1 rounded-lg ${
+                          r.level === 'urgent'
+                            ? 'bg-red-100 text-red-700 status-pulse-urgent'
+                            : 'bg-amber-100 text-amber-700'
+                        }`}
+                      >
+                        {r.level === 'urgent' ? <AlertTriangle size={12} /> : <Clock size={12} />}
+                        {r.level === 'urgent' ? '紧急' : '预警'}：剩余 {r.daysRemaining} 天到期
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm text-gray-500">有效期至</p>
-                  <p className={`font-medium ${new Date(trademark.expiryDate) < new Date() ? 'text-red-600' : ''}`}>
-                    {format(new Date(trademark.expiryDate), 'yyyy年MM月dd日')}
-                  </p>
+              ) : (
+                <div className="flex items-start gap-3">
+                  <div className="p-2 bg-gray-100 rounded-lg">
+                    <Clock size={18} className="text-gray-400" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">有效期至</p>
+                    <p className="text-gray-400">尚未授权</p>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
 

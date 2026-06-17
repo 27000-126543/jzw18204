@@ -80,6 +80,23 @@ export const api = {
     getReminders: () => request<Reminder[]>('/stats/reminders'),
     getReportSummary: () => request('/stats/reports/summary'),
   },
+
+  attachments: {
+    upload: async (file: File) => {
+      const formData = new FormData();
+      formData.append('file', file);
+      const response = await fetch('/api/attachments/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({ error: 'Upload failed' }));
+        throw new Error(error.error || 'Upload failed');
+      }
+      return response.json();
+    },
+    getFileUrl: (url: string) => url.startsWith('http') ? url : `/api${url.startsWith('/') ? '' : '/'}${url}`,
+  },
 };
 
 export default api;

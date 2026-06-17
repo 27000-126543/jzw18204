@@ -1,21 +1,43 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BellRing, AlertTriangle, Clock, Filter, Calendar, Award, FileText, Users, CheckCircle } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { format } from 'date-fns';
 
 export default function ReminderList() {
-  const { reminders } = useAppStore();
+  const { reminders, loadReminders, loadDashboardStats } = useAppStore();
   const [levelFilter, setLevelFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
+  const [handledReminders, setHandledReminders] = useState<Set<string>>(new Set());
+  const [snoozedReminders, setSnoozedReminders] = useState<Set<string>>(new Set());
 
   const filteredReminders = reminders.filter((r) => {
+    if (handledReminders.has(r.id) || snoozedReminders.has(r.id)) return false;
     const matchesLevel = levelFilter === 'all' || r.level === levelFilter;
     const matchesType = typeFilter === 'all' || r.type === typeFilter;
     return matchesLevel && matchesType;
   });
 
-  const urgentCount = reminders.filter(r => r.level === 'urgent').length;
-  const warningCount = reminders.filter(r => r.level === 'warning').length;
+  const activeReminders = reminders.filter(r => !handledReminders.has(r.id) && !snoozedReminders.has(r.id));
+  const urgentCount = activeReminders.filter(r => r.level === 'urgent').length;
+  const warningCount = activeReminders.filter(r => r.level === 'warning').length;
+  const handledCount = handledReminders.size;
+  const snoozedCount = snoozedReminders.size;
+
+  const getReminderLink = (reminder: typeof reminders[0]) => {
+    if (reminder.type === 'license_renewal' && reminder.relatedId) {
+      return `/licenses`;
+    }
+    return `/${reminder.ipType === 'trademark' ? 'trademarks' : 'patents'}/${reminder.ipId}`;
+  };
+
+  const handleMarkHandled = (id: string) => {
+    setHandledReminders(prev => new Set(prev).add(id));
+  };
+
+  const handleSnooze = (id: string) => {
+    setSnoozedReminders(prev => new Set(prev).add(id));
+  };
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -23,9 +45,10 @@ export default function ReminderList() {
         <div>
           <h1 className="text-2xl font-serif font-bold text-gray-900">续费提醒</h1>
           <p className="text-gray-500 mt-1">
-            共 {reminders.length} 条提醒，
-            <span className="text-red-600 font-medium"> {urgentCount} 条紧急</span>，
+            共 {reminders.length} 条提醒，<span className="text-red-600 font-medium">{urgentCount} 条紧急</span>，
             <span className="text-amber-600 font-medium"> {warningCount} 条预警</span>
+            {handledCount > 0 && <span className="text-green-600 font-medium">，{handledCount} 条已处理</span>}
+            {snoozedCount > 0 && <span className="text-gray-500">，{snoozedCount} 条稍后提醒</span>}
           </p>
         </div>
       </div>
@@ -61,8 +84,8 @@ export default function ReminderList() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-green-600 font-medium">已处理</p>
-              <p className="text-3xl font-bold text-green-700 mt-1">0</p>
-              <p className="text-xs text-green-500 mt-1">本月完成续费</p>
+              <p className="text-3xl font-bold text-green-700 mt-1">{handledCount}</p>
+              <p className="text-xs text-green-500 mt-1">已标记处理{snoozedCount > 0 ? `，${snoozedCount}条稍后提醒` : ''}</p>
             </div>
             <div className="p-3 bg-green-500 rounded-xl">
               <CheckCircle size={28} className="text-white" />
@@ -116,9 +139,12 @@ export default function ReminderList() {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-xl ${
-                      reminder.level === 'urgent' ? 'bg-red-500' : 'bg-amber-500'
-                    }`}>
+                    <Link
+                      to={getReminderLink(reminder)}
+                      className={`p-3 rounded-xl block ${
+                        reminder.level === 'urgent' ? 'bg-red-500' : 'bg-amber-500'
+                      }`}
+                    >
                       {reminder.type === 'expiry' ? (
                         reminder.ipType === 'trademark' ? (
                           <Award size={24} className="text-white" />
@@ -128,9 +154,14 @@ export default function ReminderList() {
                       ) : (
                         <Users size={24} className="text-white" />
                       )}
-                    </div>
+                    </Link>
                     <div>
-                      <h3 className="font-semibold text-lg text-gray-900">{reminder.ipName}</h3>
+                      <Link
+                        to={getReminderLink(reminder)}
+                        className="font-semibold text-lg text-gray-900 hover:text-primary-600 transition-colors"
+                      >
+                        {reminder.ipName}
+                      </Link>
                       <p className="text-sm text-gray-500 mt-1">
                         {reminder.type === 'expiry'
                           ? `${reminder.ipType === 'trademark' ? '商标' : '专利'}有效期即将到期`
@@ -156,12 +187,24 @@ export default function ReminderList() {
                       剩余 {reminder.daysRemaining} 天
                     </div>
                     <div className="mt-3 flex gap-2 justify-end">
-                      <button className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                      <button
+                        onClick={() => handleSnooze(reminder.id)}
+                        className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                      >
+                        稍后提醒
+                      </button>
+                      <button
+                        onClick={() => handleMarkHandled(reminder.id)}
+                        className="px-4 py-2 bg-white border border-green-300 text-green-700 rounded-lg text-sm font-medium hover:bg-green-50 transition-colors"
+                      >
                         标记已处理
                       </button>
-                      <button className="px-4 py-2 bg-primary-600 rounded-lg text-sm font-medium text-white hover:bg-primary-700 transition-colors">
-                        立即续费
-                      </button>
+                      <Link
+                        to={getReminderLink(reminder)}
+                        className="px-4 py-2 bg-primary-600 rounded-lg text-sm font-medium text-white hover:bg-primary-700 transition-colors"
+                      >
+                        查看详情
+                      </Link>
                     </div>
                   </div>
                 </div>

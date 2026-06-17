@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Plus, Search, Edit2, Trash2, Eye, Filter } from 'lucide-react';
+import { Award, Plus, Search, Edit2, Trash2, Eye, Filter, AlertTriangle, Clock } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { StatusBadge, RegionBadge } from '../components/common/Badges';
 import { api } from '../services/api';
 import { format } from 'date-fns';
 
 export default function TrademarkList() {
-  const { trademarks, loadTrademarks, loadReminders, loadDashboardStats } = useAppStore();
+  const { trademarks, reminders, loadTrademarks, loadReminders, loadDashboardStats } = useAppStore();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
@@ -131,9 +131,30 @@ export default function TrademarkList() {
                     </td>
                     <td className="table-cell">{format(new Date(tm.applicationDate), 'yyyy-MM-dd')}</td>
                     <td className="table-cell">
-                      <span className={new Date(tm.expiryDate) < new Date() ? 'text-red-600' : ''}>
-                        {format(new Date(tm.expiryDate), 'yyyy-MM-dd')}
-                      </span>
+                      {tm.expiryDate ? (
+                        <div className="flex items-center gap-2">
+                          <span className={new Date(tm.expiryDate) < new Date() ? 'text-red-600' : ''}>
+                            {format(new Date(tm.expiryDate), 'yyyy-MM-dd')}
+                          </span>
+                          {reminders.filter(r => r.ipId === tm.id && r.ipType === 'trademark').map(r => (
+                            <Link
+                              key={r.id}
+                              to={`/trademarks/${tm.id}`}
+                              className={`inline-flex items-center gap-1 text-xs px-1.5 py-0.5 rounded ${
+                                r.level === 'urgent'
+                                  ? 'bg-red-100 text-red-700 status-pulse-urgent'
+                                  : 'bg-amber-100 text-amber-700'
+                              }`}
+                              title={`${r.level === 'urgent' ? '紧急' : '预警'}：剩余${r.daysRemaining}天`}
+                            >
+                              {r.level === 'urgent' ? <AlertTriangle size={12} /> : <Clock size={12} />}
+                              {r.daysRemaining}天
+                            </Link>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-gray-400">-</span>
+                      )}
                     </td>
                     <td className="table-cell">
                       <StatusBadge status={tm.status} />

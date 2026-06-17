@@ -45,7 +45,7 @@ export default function TrademarkForm() {
     applicationDate: format(new Date(), 'yyyy-MM-dd'),
     grantDate: '',
     status: 'pending',
-    expiryDate: format(addYears(new Date(), 10), 'yyyy-MM-dd'),
+    expiryDate: '',
     trademarkClass: [],
     registrationNumber: '',
   });
@@ -91,8 +91,10 @@ export default function TrademarkForm() {
     if (!formData.category) newErrors.category = '请输入类别';
     if (!formData.region) newErrors.region = '请选择地区';
     if (!formData.applicationDate) newErrors.applicationDate = '请选择申请日';
-    if (!formData.grantDate) newErrors.grantDate = '请选择授权日';
-    if (!formData.expiryDate) newErrors.expiryDate = '请选择有效期至';
+    if (formData.status === 'granted') {
+      if (!formData.grantDate) newErrors.grantDate = '已授权商标请选择授权日';
+      if (!formData.expiryDate) newErrors.expiryDate = '有效期自动计算失败，请检查授权日';
+    }
     if (formData.trademarkClass.length === 0) newErrors.trademarkClass = '请至少选择一个商标分类';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -128,6 +130,24 @@ export default function TrademarkForm() {
     } else {
       setFormData((prev) => ({
         ...prev,
+        grantDate: '',
+        expiryDate: '',
+      }));
+    }
+  };
+
+  const handleStatusChange = (newStatus: string) => {
+    if (newStatus === 'granted') {
+      setFormData((prev) => {
+        const newExpiry = prev.grantDate
+          ? format(addYears(new Date(prev.grantDate), 10), 'yyyy-MM-dd')
+          : '';
+        return { ...prev, status: newStatus as any, expiryDate: newExpiry };
+      });
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        status: newStatus as any,
         grantDate: '',
         expiryDate: '',
       }));
@@ -233,7 +253,7 @@ export default function TrademarkForm() {
               <label className="label">状态 *</label>
               <select
                 value={formData.status}
-                onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
+                onChange={(e) => handleStatusChange(e.target.value)}
                 className="select-field"
               >
                 <option value="pending">申请中</option>
@@ -241,6 +261,12 @@ export default function TrademarkForm() {
                 <option value="expired">已过期</option>
                 <option value="abandoned">已放弃</option>
               </select>
+              {formData.status === 'pending' && (
+                <p className="text-xs text-gray-500 mt-1">申请中的商标无需填写授权日和到期日</p>
+              )}
+              {formData.status === 'granted' && (
+                <p className="text-xs text-primary-600 mt-1">已授权商标需填写授权日，到期日自动计算</p>
+              )}
             </div>
           </div>
         </div>
@@ -260,44 +286,76 @@ export default function TrademarkForm() {
                 <p className="text-red-500 text-sm mt-1">{errors.applicationDate}</p>
               )}
             </div>
-            <div>
-              <label className="label">授权日 *</label>
-              <input
-                type="date"
-                value={formData.grantDate}
-                onChange={(e) => handleGrantDateChange(e.target.value)}
-                className={`input-field ${errors.grantDate ? 'border-red-500' : ''}`}
-              />
-              {errors.grantDate && (
-                <p className="text-red-500 text-sm mt-1">{errors.grantDate}</p>
-              )}
-              {formData.grantDate && !errors.grantDate && (
-                <p className="text-xs text-gray-500 mt-1">
-                  有效期自动计算至 {format(addYears(new Date(formData.grantDate), 10), 'yyyy年MM月dd日')}
-                </p>
-              )}
-            </div>
-            <div>
-              <label className="label">有效期至 * <span className="text-xs font-normal text-gray-500 ml-1">（自动计算：授权日+10年）</span></label>
-              <input
-                type="date"
-                value={formData.expiryDate}
-                readOnly
-                className={`input-field bg-gray-50 ${errors.expiryDate ? 'border-red-500' : ''}`}
-                style={{ cursor: 'not-allowed' }}
-              />
-              {!formData.grantDate && (
-                <p className="text-amber-600 text-sm mt-1">请先选择授权日，有效期将自动计算</p>
-              )}
-              {formData.grantDate && formData.expiryDate && (
-                <p className="text-green-600 text-sm mt-1">
-                  ✓ 已自动计算为 {format(addYears(new Date(formData.grantDate), 10), 'yyyy年MM月dd日')}
-                </p>
-              )}
-              {errors.expiryDate && (
-                <p className="text-red-500 text-sm mt-1">{errors.expiryDate}</p>
-              )}
-            </div>
+            {formData.status === 'granted' && (
+              <>
+                <div>
+                  <label className="label">授权日 *</label>
+                  <input
+                    type="date"
+                    value={formData.grantDate}
+                    onChange={(e) => handleGrantDateChange(e.target.value)}
+                    className={`input-field ${errors.grantDate ? 'border-red-500' : ''}`}
+                  />
+                  {errors.grantDate && (
+                    <p className="text-red-500 text-sm mt-1">{errors.grantDate}</p>
+                  )}
+                  {formData.grantDate && !errors.grantDate && (
+                    <p className="text-xs text-gray-500 mt-1">
+                      有效期自动计算至 {format(addYears(new Date(formData.grantDate), 10), 'yyyy年MM月dd日')}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <label className="label">有效期至 * <span className="text-xs font-normal text-gray-500 ml-1">（自动计算：授权日+10年）</span></label>
+                  <input
+                    type="date"
+                    value={formData.expiryDate}
+                    readOnly
+                    className={`input-field bg-gray-50 ${errors.expiryDate ? 'border-red-500' : ''}`}
+                    style={{ cursor: 'not-allowed' }}
+                  />
+                  {!formData.grantDate && (
+                    <p className="text-amber-600 text-sm mt-1">请先选择授权日，有效期将自动计算</p>
+                  )}
+                  {formData.grantDate && formData.expiryDate && (
+                    <p className="text-green-600 text-sm mt-1">
+                      ✓ 已自动计算为 {format(addYears(new Date(formData.grantDate), 10), 'yyyy年MM月dd日')}
+                    </p>
+                  )}
+                  {errors.expiryDate && (
+                    <p className="text-red-500 text-sm mt-1">{errors.expiryDate}</p>
+                  )}
+                </div>
+              </>
+            )}
+            {formData.status !== 'granted' && (
+              <>
+                <div>
+                  <label className="label">授权日</label>
+                  <input
+                    type="date"
+                    value={formData.grantDate}
+                    onChange={(e) => handleGrantDateChange(e.target.value)}
+                    className="input-field"
+                    placeholder="可选"
+                  />
+                  <p className="text-xs text-gray-500 mt-1">授权后自动计算有效期</p>
+                </div>
+                <div>
+                  <label className="label">有效期至</label>
+                  <input
+                    type="date"
+                    value={formData.expiryDate}
+                    readOnly
+                    className="input-field bg-gray-50"
+                    style={{ cursor: 'not-allowed' }}
+                  />
+                  {!formData.grantDate && (
+                    <p className="text-xs text-gray-500 mt-1">选择授权日后自动计算</p>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         </div>
 

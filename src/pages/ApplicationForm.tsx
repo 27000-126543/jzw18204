@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Save, X, Plus, Paperclip, Trash2, FileText, ExternalLink, Download } from 'lucide-react';
+import { ArrowLeft, Save, X, Plus, Paperclip, Trash2, FileText, ExternalLink, Download, Upload } from 'lucide-react';
 import { api } from '../services/api';
 import { useAppStore } from '../store/useAppStore';
 import { format } from 'date-fns';
@@ -31,13 +31,16 @@ export default function ApplicationForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [previewFile, setPreviewFile] = useState<{ url: string; name: string } | null>(null);
+  const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
+  const fileInputRefs = useRef<Record<number, HTMLInputElement | null>>({});
 
   const availableIp = ipType === 'trademark' ? trademarks : patents;
 
   const handleFileClick = (fileUrl: string) => {
     const fileName = fileUrl.split('/').pop() || fileUrl;
-    if (fileUrl.startsWith('http')) {
-      window.open(fileUrl, '_blank', 'noopener,noreferrer');
+    if (fileUrl.startsWith('http') || fileUrl.startsWith('/api/')) {
+      const url = fileUrl.startsWith('/api/') ? fileUrl : fileUrl;
+      window.open(url, '_blank', 'noopener,noreferrer');
     } else {
       setPreviewFile({ url: fileUrl, name: fileName });
     }
@@ -50,6 +53,18 @@ export default function ApplicationForm() {
     if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext || '')) return '🖼️';
     if (['zip', 'rar', '7z'].includes(ext || '')) return '📦';
     return '📎';
+  };
+
+  const handleFileUpload = async (index: number, file: File) => {
+    setUploadingIndex(index);
+    try {
+      const result = await api.attachments.upload(file);
+      updateNote(index, 'fileUrl', result.url);
+    } catch (error) {
+      alert('文件上传失败：' + (error instanceof Error ? error.message : '未知错误'));
+    } finally {
+      setUploadingIndex(null);
+    }
   };
 
   const handleIpTypeChange = (type: 'trademark' | 'patent') => {
@@ -258,8 +273,26 @@ export default function ApplicationForm() {
                         value={note.fileUrl}
                         onChange={(e) => updateNote(index, 'fileUrl', e.target.value)}
                         className="input-field text-sm flex-1"
-                        placeholder="输入文件链接或名称，如：商标受理通知书.pdf"
+                        placeholder="上传文件或输入链接，如：商标受理通知书.pdf"
                       />
+                      <input
+                        type="file"
+                        ref={(el) => { fileInputRefs.current[index] = el; }}
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) handleFileUpload(index, file);
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => fileInputRefs.current[index]?.click()}
+                        disabled={uploadingIndex === index}
+                        className="p-2 bg-primary-50 hover:bg-primary-100 text-primary-600 rounded-lg transition-colors flex items-center gap-1 text-sm disabled:opacity-50"
+                      >
+                        <Upload size={16} />
+                        {uploadingIndex === index ? '上传中...' : '上传'}
+                      </button>
                       {note.fileUrl && (
                         <button
                           type="button"
@@ -267,7 +300,7 @@ export default function ApplicationForm() {
                           className="p-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors flex items-center gap-1 text-sm text-gray-600"
                         >
                           <span className="text-base">{getFileIcon(note.fileUrl)}</span>
-                          {note.fileUrl.startsWith('http') ? '打开' : '预览'}
+                          打开
                         </button>
                       )}
                     </div>
